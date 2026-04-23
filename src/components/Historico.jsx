@@ -55,6 +55,78 @@ function Historico()
                 <Tooltip />
                 <Line type="monotone" dataKey="Umidade" stroke="#7ecec4" />
                 </LineChart>
+
+                <h3>Índice de Qualidade Do Ar</h3>
+                <LineChart width={800} height={300} data={dados}>
+                <CartesianGrid strokeDasharray="3 3" />
+                <XAxis dataKey="Hora" />
+                <YAxis />
+                <Tooltip />
+                <Line type="monotone" dataKey="Ar" stroke="#7ecec4" />
+                </LineChart>
+
+                <h3>Nível de Chuva</h3>
+                <LineChart width={800} height={300} data={dados}>
+                <CartesianGrid strokeDasharray="3 3" />
+                <XAxis dataKey="Hora" />
+                <YAxis />
+                <Tooltip />
+                <Line type="monotone" dataKey="Chuva" stroke="#7ecec4" />
+                </LineChart>
+
+                <h3>CO2</h3>
+                <LineChart width={800} height={300} data={dados}>
+                <CartesianGrid strokeDasharray="3 3" />
+                <XAxis dataKey="Hora" />
+                <YAxis />
+                <Tooltip />
+                <Line type="monotone" dataKey="Gas" stroke="#7ecec4" />
+                </LineChart>
+
+                <h3>Luminosidade</h3>
+                <LineChart width={800} height={300} data={dados}>
+                <CartesianGrid strokeDasharray="3 3" />
+                <XAxis dataKey="Hora" />
+                <YAxis />
+                <Tooltip />
+                <Line type="monotone" dataKey="Luz" stroke="#7ecec4" />
+                </LineChart>
+
+                <h3>Pressão</h3>
+                <LineChart width={800} height={300} data={dados}>
+                <CartesianGrid strokeDasharray="3 3" />
+                <XAxis dataKey="Hora" />
+                <YAxis />
+                <Tooltip />
+                <Line type="monotone" dataKey="Pressao" stroke="#7ecec4" />
+                </LineChart>
+
+                <h3>RPM</h3>
+                <LineChart width={800} height={300} data={dados}>
+                <CartesianGrid strokeDasharray="3 3" />
+                <XAxis dataKey="Hora" />
+                <YAxis />
+                <Tooltip />
+                <Line type="monotone" dataKey="Rpm" stroke="#7ecec4" />
+                </LineChart>
+
+                <h3>Velocidade do Vento</h3>
+                <LineChart width={800} height={300} data={dados}>
+                <CartesianGrid strokeDasharray="3 3" />
+                <XAxis dataKey="Hora" />
+                <YAxis />
+                <Tooltip />
+                <Line type="monotone" dataKey="Vento" stroke="#7ecec4" />
+                </LineChart>
+
+                <h3>Tensão Elétrica</h3>
+                <LineChart width={800} height={300} data={dados}>
+                <CartesianGrid strokeDasharray="3 3" />
+                <XAxis dataKey="Hora" />
+                <YAxis />
+                <Tooltip />
+                <Line type="monotone" dataKey="Volt" stroke="#7ecec4" />
+                </LineChart>
             </div>
             )}
 
