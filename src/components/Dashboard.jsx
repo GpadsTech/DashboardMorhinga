@@ -146,9 +146,11 @@ function Dashboard({ onFechar }) {
         <div className={styles.card}>
           <Gauge titulo="Umidade" valor={sensor_dados ? (sensor_dados.Umidade ?? sensor_dados['Umidade(%)'] ?? 0) : 0} min={0} max={100} cor="#4A90D9" unidade="%" />
         </div>
+        {/*
         <div className={styles.card}>
-          <Gauge titulo="ph" valor={ph_dados ? (ph_dados.Umidade ?? ph_dados['Umidade(%)'] ?? 0) : 0} min={0} max={14} cor="#7ecec4" unidade="pH" />
+          <Gauge titulo="ph" valor={ph_dados ? (ph_dados.ph ?? ph_dados['ph(%)'] ?? 0) : 0} min={0} max={14} cor="#7ecec4" unidade="pH" />
         </div>
+      */}
         <div className={styles.card}>
           <Gauge titulo="Índice de Qualidade do Ar" valor={sensor_dados ? (sensor_dados.Ar ?? sensor_dados['Ar(%)'] ?? 0) : 0} min={0} max={100} cor="#9b6cbb" unidade="AQI" />
         </div>
@@ -158,9 +160,11 @@ function Dashboard({ onFechar }) {
         <div className={styles.card}>
           <Gauge titulo="CO2" valor={sensor_dados ? (sensor_dados.Gas ?? sensor_dados['Gás(%)'] ?? 0) : 0} min={0} max={10000} cor="#a1c298" unidade="ppm" />
         </div>
+        {/*
         <div className={styles.card}>
           <Gauge titulo="Luminosidade" valor={sensor_dados ? (sensor_dados.Gas ?? sensor_dados['Gás(%)'] ?? 0) : 0} min={0} max={1000} cor="#F4A261" unidade="lx" />
         </div>
+        */}
         <div className={styles.card}>
           <Gauge titulo="Pressão" valor={sensor_dados ? (sensor_dados.Pressao ?? sensor_dados['Pressao(%)'] ?? 0) : 0} min={300} max={1100} cor="#264653" unidade="hPa" />
         </div>
@@ -170,12 +174,14 @@ function Dashboard({ onFechar }) {
         <div className={styles.card}>
           <Gauge titulo="Velocidade do Vento" valor={sensor_dados ? (sensor_dados.Vento ?? sensor_dados['Vento(%)'] ?? 0) : 0} min={0} max={75} cor="#2B6F6F" unidade="m/s" />
         </div>
+        {/*
         <div className={styles.card}>
           <Gauge titulo="Tensão Elétrica" valor={sensor_dados ? (sensor_dados.Volt ?? sensor_dados['Volt(%)'] ?? 0) : 0} min={0} max={5} cor="#E9C46A" unidade="V" />
         </div>
+        */}
 
         {/* Tensão Elétrica — gráfico de linha */}
-        {/*
+        
         <div className={styles.card}>
           <SensorLineChart
             titulo="Tensão Elétrica"
@@ -186,9 +192,9 @@ function Dashboard({ onFechar }) {
             formatarY={v => `${v}V`}
           />
         </div>
-        */}
+      
         {/* Luminosidade — gráfico de linha */}
-        {/*
+        
         <div className={styles.card}>
           <SensorLineChart
             titulo="Luminosidade"
@@ -199,7 +205,7 @@ function Dashboard({ onFechar }) {
             formatarY={v => v >= 1000 ? `${(v / 1000).toFixed(0)}k` : v}
           />
         </div>
-        */}
+        
       </div>
     </div>
   )
