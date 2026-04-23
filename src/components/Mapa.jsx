@@ -1,8 +1,9 @@
-import {MapContainer, TileLayer, Marker, Popup} from 'react-leaflet'
+import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet'
 import 'leaflet/dist/leaflet.css'
 import L from 'leaflet'
 import markerIcon from 'leaflet/dist/images/marker-icon.png'
 import markerShadow from 'leaflet/dist/images/marker-shadow.png'
+import { useEffect } from 'react'
 
 delete L.Icon.Default.prototype._getIconUrl
 L.Icon.Default.mergeOptions({
@@ -10,26 +11,51 @@ L.Icon.Default.mergeOptions({
   shadowUrl: markerShadow,
 })
 
-function Mapa({onEstacaoClick}){
-    console.log('Mapa renderizando')
-    return(
-        
-        <MapContainer center = {[-8.0896, -39.5775]} zoom={13} style={{ height: '100vh', width: '100%'}}>
-            <TileLayer url='https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png' />
-            <Marker 
-                position={[-8.0896, -39.5775]}
-                eventHandlers={{
-                    
-                    click: () => {
-                        console.log('Marcador clicado!')
-                        onEstacaoClick("Parnamirim")}
-                    
-                }}
-            >
-                <Popup>Estação de Parnamirim</Popup>
-            </Marker>
-        </MapContainer> 
-    )
+function CorrigirMapa() {
+  const map = useMap()
+
+  useEffect(() => {
+    setTimeout(() => {
+      map.invalidateSize()
+    }, 100)
+
+    map.on('zoomend', () => {
+      map.invalidateSize()
+    })
+  }, [map])
+
+  return null
+}
+
+function Mapa({ onEstacaoClick }) {
+  const centroInicial = [-7.9771, -36.4946]
+
+  return (
+    <MapContainer
+      center={centroInicial}
+      zoom={13}
+      style={{ height: '100%', width: '100%' }}
+    >
+      {/* ✅ AGORA SIM está dentro do mapa */}
+      <CorrigirMapa />
+
+    <TileLayer
+    url='https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png'
+    detectRetina={true}
+    />
+      <Marker
+        position={centroInicial}
+        eventHandlers={{
+          click: () => {
+            onEstacaoClick("Jatuaba-PE")
+          }
+        }}
+      >
+        <Popup>Estação de Jatuaba-PE</Popup>
+      </Marker>
+
+    </MapContainer>
+  )
 }
 
 export default Mapa
